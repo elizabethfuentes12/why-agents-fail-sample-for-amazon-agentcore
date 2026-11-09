@@ -79,3 +79,7 @@ artifacts/
 test_nova_embeddings.py
 Elizabeth
 langgraph-demos/
+
+# YouTube video plan/teleprompter (lives in Eli's vault; linked here for recording)
+02-semantic-tools-demo/video-series/decision-models-tool-selection-youtube.md
+02-semantic-tools-demo/video-series/decision-models-tool-selection-youtube-es.md

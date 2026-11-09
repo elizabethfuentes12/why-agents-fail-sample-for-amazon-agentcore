@@ -1,0 +1,1625 @@
+{
+ "rows": [
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 785.6438330200035
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 628.4009579976555
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 655.0659170025028
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 665.4855420056265
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 619.306458014762
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 639.6832919854205
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 677.0130000077188
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 661.555833008606
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 637.4187089968473
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 616.4002919977065
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 640.29845801997
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 537.634459004039
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 580.4012920125388
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 677.5638750114013
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 646.6725000063889
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 646.4109999942593
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 661.0454999899957
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 523.0820830038283
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 672.4652920092922
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 0,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 576.9296670041513
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 846.9285419851076
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 633.7427090038545
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 617.2131250204984
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 621.3758750236593
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 640.5183750030119
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 641.3931249990128
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 669.2867919919081
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 578.6415410111658
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 644.5034999924246
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 641.9216670037713
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 674.0995000000112
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 634.7080419945996
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 531.2748330179602
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 578.6238750151824
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 3570.848292001756
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 702.2370419872459
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 546.0928330139723
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 651.9816670042928
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 594.0718749770895
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 1,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 602.2102499846369
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 701.4995000208728
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 619.8668330034707
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 646.6282079927623
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 630.4127910116222
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 673.7658340134658
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 783.0108329944778
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 639.9345000099856
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 646.4469160127919
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 660.0119170034304
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": null,
+   "ms": 608.0834580061492
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 707.6778750051744
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 667.0758750115056
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 615.4563750023954
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 691.3287919887807
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 643.615500011947
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 643.3881669945549
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 702.2463330067694
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 690.066500013927
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 598.1667089799885
+  },
+  {
+   "selector": "llm (ClassifierStrategy, Haiku 4.5)",
+   "rep": 2,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": null,
+   "ms": 651.148540986469
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 582.4346659937873
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 157.74799999780953
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 153.7590829830151
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 177.01720801414922
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 101.8352500104811
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 147.19637497910298
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 164.73904199665412
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 180.32524999580346
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 119.09983298392035
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 143.58412500587292
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 160.54458302096464
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.8,
+   "ms": 184.36537502566352
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 180.394500028342
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.92,
+   "ms": 178.26229199999943
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 149.33133299928159
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.62,
+   "ms": 136.47345901699737
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.98,
+   "ms": 14246.48645799607
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 492.40295801428147
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.94,
+   "ms": 156.15345898550004
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 0,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 180.9947080037091
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 238.48133298452012
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 299.40370802069083
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 764.7507090005092
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 204.01129202218726
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 226.96120900218375
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 134.05804100329988
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 256.496749992948
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 200.2047089918051
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 125.7092919840943
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 131.49895900278352
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 145.52754198666662
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.8,
+   "ms": 191.90420900122263
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 185.06520899245515
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.92,
+   "ms": 178.04962501395494
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 270.61658300226554
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.62,
+   "ms": 268.42129201395437
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.98,
+   "ms": 160.09987497818656
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 135.84324999828823
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.94,
+   "ms": 123.17700000130571
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 1,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 513.5402919840999
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 270.9423339983914
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 192.54512499901466
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 118.57316599343903
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 115.8106249931734
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 145.961083995644
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 115.88991599273868
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 288.2729169796221
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.98,
+   "ms": 137.21191699733026
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 161.0579999978654
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 1.0,
+   "ms": 341.5729579865001
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 377.8527090034913
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.8,
+   "ms": 134.31104199844413
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 124.65904201962985
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.92,
+   "ms": 104.61620902060531
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 176.74770901794545
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.62,
+   "ms": 189.73325000843033
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.98,
+   "ms": 160.74574997765012
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 120.83429199992679
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.94,
+   "ms": 218.23862500605173
+  },
+  {
+   "selector": "openai (Decisions API, gpt-6-luna)",
+   "rep": 2,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 1.0,
+   "ms": 158.66370900766924
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9617,
+   "ms": 10841.694875009125
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9763,
+   "ms": 1750.520957983099
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9556,
+   "ms": 560.8722500037402
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9341,
+   "ms": 2476.18191697984
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9581,
+   "ms": 2717.993208003463
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9592,
+   "ms": 835.7748750131577
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9756,
+   "ms": 534.3620410130825
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9491,
+   "ms": 845.7764589984436
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9487,
+   "ms": 757.0917909906711
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9671,
+   "ms": 529.1385000164155
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9747,
+   "ms": 532.8553750005085
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.916,
+   "ms": 1224.748125008773
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9484,
+   "ms": 505.70312500349246
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.8646,
+   "ms": 483.76170900883153
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9684,
+   "ms": 519.891749980161
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.6955,
+   "ms": 452.6157080254052
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9278,
+   "ms": 895.6280830025207
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9627,
+   "ms": 493.0150829895865
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.6353,
+   "ms": 643.4794160013553
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 0,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9682,
+   "ms": 444.8421249981038
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9617,
+   "ms": 570.5298329994548
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9763,
+   "ms": 969.2859999777284
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9556,
+   "ms": 494.26774997846223
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9341,
+   "ms": 580.333083984442
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9581,
+   "ms": 2465.7967920065857
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9592,
+   "ms": 2047.5541670166422
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9756,
+   "ms": 2256.6526249866
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9491,
+   "ms": 512.8285840037279
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9487,
+   "ms": 470.5873749917373
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9671,
+   "ms": 434.76916701183654
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9747,
+   "ms": 432.59379200753756
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.916,
+   "ms": 437.9332500102464
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9484,
+   "ms": 423.422500025481
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.8646,
+   "ms": 475.4266250238288
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9684,
+   "ms": 654.4480409938842
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.6955,
+   "ms": 500.87062499369495
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9278,
+   "ms": 450.3287909901701
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9627,
+   "ms": 474.1421249927953
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.6353,
+   "ms": 519.0234580077231
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 1,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9682,
+   "ms": 424.7797080024611
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 0,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9617,
+   "ms": 396.7319579969626
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 1,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9763,
+   "ms": 462.4862080090679
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 2,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9556,
+   "ms": 2299.390875006793
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 3,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9341,
+   "ms": 481.63516700151376
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 4,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9581,
+   "ms": 412.9970409849193
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 5,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9592,
+   "ms": 436.08499999390915
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 6,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9756,
+   "ms": 442.65195800107904
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 7,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9491,
+   "ms": 423.02841698983684
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 8,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9487,
+   "ms": 420.00437501701526
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 9,
+   "label": "routine",
+   "chosen": "routine",
+   "confidence": 0.9671,
+   "ms": 441.79183401865885
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 10,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9747,
+   "ms": 2474.968833004823
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 11,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.916,
+   "ms": 2650.302333990112
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 12,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9484,
+   "ms": 2182.4707920022774
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 13,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.8646,
+   "ms": 492.8838330088183
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 14,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9684,
+   "ms": 446.83029100997373
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 15,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.6955,
+   "ms": 441.3413330039475
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 16,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9278,
+   "ms": 440.753916016547
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 17,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9627,
+   "ms": 468.0561249842867
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 18,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.6353,
+   "ms": 486.2041250162292
+  },
+  {
+   "selector": "decider (Strands Decider 2B, cpu)",
+   "rep": 2,
+   "i": 19,
+   "label": "advanced",
+   "chosen": "advanced",
+   "confidence": 0.9682,
+   "ms": 471.7897919763345
+  }
+ ],
+ "warnings": []
+}

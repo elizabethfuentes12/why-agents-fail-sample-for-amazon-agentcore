@@ -154,6 +154,49 @@ AWS_PROFILE=<profile> AWS_REGION=us-east-1 python chat_decider.py
 | `chat.py` | REPL using the FAISS hook + `SnapshotSessionManager` for persistent memory. |
 | `chat_decider.py` | Same REPL, but a decision model (`strands-decider` 2B, local) picks the tool instead of FAISS. |
 | `model_routing_with_jev.py` | Separate example: Strands model routing where a decision model (Jev, hosted) chooses which model serves each request. |
+| `model_routing_tenant_policy.py` | Separate example: one `ModelRouter` that routes easy/hard requests (`ClassifierStrategy`), fails over from Amazon Bedrock to OpenAI with the conversation kept, and enforces a per-tenant model policy. See [Route, fail over, and enforce a tenant model policy](#route-fail-over-and-enforce-a-tenant-model-policy). |
+
+### Route, fail over, and enforce a tenant model policy
+
+`model_routing_tenant_policy.py` puts three production concerns on one Strands `ModelRouter`, with one tool
+set and one tracing setup:
+
+- **Route**: `ClassifierStrategy` sends short lookups to Amazon Nova Lite and reasoning requests to Claude Haiku 4.5.
+- **Fail over**: after a failed call, `FallbackStrategy` moves to the next allowed candidate, here from Amazon
+  Bedrock to OpenAI `gpt-4.1-mini`. Candidates are stateless, so the conversation, including earlier tool calls,
+  carries over.
+- **Tenant policy**: each `RoutingCandidate` declares `provider` and `inference` in `metadata`. The tenant
+  travels in `invocation_state`. `TenantPolicyStrategy` offers each tenant only the candidates its policy allows,
+  writes an audit record for every decision, and raises `TenantPolicyError` when none is allowed. The policy
+  also applies on failover, so a tenant limited to regional Bedrock never falls back to an external API.
+
+The policy is a routing strategy, not a `BeforeModelCallEvent` hook. The router picks the model after that
+hook runs, so a hook cannot see which model will serve the call.
+
+```bash
+# needs OPENAI_API_KEY in .env, and Bedrock access to Nova Lite and Claude Haiku 4.5 (us. and global. profiles)
+AWS_PROFILE=<profile> AWS_REGION=us-east-1 .venv/bin/python model_routing_tenant_policy.py
+```
+
+The script simulates a Bedrock outage by pointing both Bedrock candidates at a model id that does not exist
+(`update_config`). It prints the answers, the audit records, and every model call from the traces
+(`gen_ai.request.model`). Typical output of the failover part, tested on 3-Nov-2026 with Strands 1.58.0:
+
+```text
+[acme] Which of the two orders I asked about arrives first? Look up A-1001 again to confirm.
+  answer: 'Order A-1001 is scheduled to arrive first on November 6, while Order A-1002 is expected to arrive later on November 9.'
+[regulated-bank] What is the status of order A-1001?
+  refused: ValidationException: ... The provided model identifier is invalid.
+
+  ERROR us.amazon.model-that-does-not-exist-v1:0
+  ERROR us.amazon.model-that-does-not-exist-v1:0
+  OK    gpt-4.1-mini
+  OK    gpt-4.1-mini
+```
+
+`acme` fails over to OpenAI, which answers from the Bedrock part of the conversation and calls the tool
+itself. `regulated-bank` has no allowed fallback, so the Bedrock error surfaces instead. `ModelRouter` and its
+strategies are marked provisional in Strands 1.58.0, so pin the SDK.
 
 ## How It Works
 

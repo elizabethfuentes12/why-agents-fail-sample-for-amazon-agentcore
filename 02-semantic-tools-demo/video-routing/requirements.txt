@@ -1,0 +1,14 @@
+# strands-agents[openai] pins openai<3, but the Decisions API needs openai>=3.26,
+# so install strands-agents without the extra plus openai 3.x (same as ../video-series/requirements.txt).
+strands-agents==1.58.0
+openai==3.40.0
+python-dotenv==1.2.4
+
+# Notebooks (same versions as ../requirements.txt)
+nbconvert==7.17.2
+ipykernel==7.1.0
+nbformat==5.11.1
+
+# Security pin: strands-agents allows mcp<2.2, and mcp 2.0-2.1 has CVE-2026-116686
+# (fixed in 1.30.0 / 2.2.0). Remove once Strands allows mcp>=2.2.
+mcp==1.30.0
