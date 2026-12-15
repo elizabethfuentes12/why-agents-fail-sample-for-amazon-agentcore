@@ -2,6 +2,7 @@
 
 from constructs import Construct
 
+import aws_cdk as cdk
 import aws_cdk.aws_iam as iam
 
 
@@ -11,26 +12,20 @@ class AgentCoreRole(Construct):
     def __init__(self, scope: Construct, id: str) -> None:
         super().__init__(scope, id)
 
+        stack = cdk.Stack.of(self)
         self.role = iam.Role(
             self,
             "ExecutionRole",
-            assumed_by=iam.ServicePrincipal("bedrock-agentcore.amazonaws.com"),
+            assumed_by=iam.ServicePrincipal(
+                "bedrock-agentcore.amazonaws.com",
+                conditions={
+                    "StringEquals": {"aws:SourceAccount": stack.account},
+                    "ArnLike": {"aws:SourceArn": f"arn:aws:bedrock-agentcore:{stack.region}:{stack.account}:*"},
+                },
+            ),
             managed_policies=[
                 iam.ManagedPolicy.from_aws_managed_policy_name("AWSXRayDaemonWriteAccess"),
             ],
-        )
-
-        self.role.add_to_policy(
-            iam.PolicyStatement(
-                actions=[
-                    "bedrock-agentcore:InvokeAgentRuntime",
-                    "bedrock-agentcore:GetGateway",
-                    "bedrock-agentcore:GetGatewayTarget",
-                    "bedrock-agentcore:ListGatewayTargets",
-                    "bedrock-agentcore:InvokeGateway",
-                ],
-                resources=["*"],
-            )
         )
 
         self.role.add_to_policy(

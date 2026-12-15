@@ -10,7 +10,7 @@ Apply anti-hallucination techniques from the previous demos in this series (01-0
 [![DynamoDB](https://img.shields.io/badge/DynamoDB-tables-orange.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 [![Neo4j](https://img.shields.io/badge/Neo4j-AuraDB-blue.svg?style=flat)](https://neo4j.com/cloud/aura-free/)
 
-This demo uses [Strands Agents](https://github.com/strands-agents/sdk-python) with [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Claude Sonnet 4).
+This demo uses [Strands Agents](https://github.com/strands-agents/sdk-python) with [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Claude Sonnet 4.6).
 
 > **Complexity note:** This guide uses [AWS CDK](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and core AWS services (Lambda, DynamoDB, S3, IAM). New to CDK? We recommend starting with the [CDK Workshop](https://cdkworkshop.com/) to build foundational knowledge, then returning to this guide.
 
@@ -42,8 +42,8 @@ Deploy first. Works without GraphRAG.
 | [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) Bookings | Reservation CRUD |
 | [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) SteeringRules | Business rules with STEER messages (changeable without redeploy) |
 | [Amazon Bedrock AgentCore Runtime](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | Agent connects to Gateway via MCP to discover and invoke tools |
-| [Amazon Bedrock AgentCore Gateway](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | MCP semantic routing to Lambda tools |
-| 7 [AWS Lambda](https://aws.amazon.com/lambda/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) functions | search, book, get_booking, process_payment, confirm, cancel, validate |
+| [Amazon Bedrock AgentCore Gateway](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | MCP semantic routing to Lambda tools, with `AWS_IAM` inbound auth (SigV4) |
+| 7 [AWS Lambda](https://aws.amazon.com/lambda/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) functions | search, book, get_booking, process_payment, confirm, cancel, validate. Each has its own least-privilege IAM role (`get_booking` is read-only); `book_hotel` takes a room and writes the booking in one DynamoDB transaction |
 | Hard hooks (in agent) | Payment before confirm, cancellation window 48h (enforced at framework level) |
 
 ### Stack 2: `GraphRAGStack`
@@ -70,13 +70,13 @@ Before starting, make sure you have:
 - **[uv](https://docs.astral.sh/uv/)** package manager ([installation guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **[AWS CLI](https://aws.amazon.com/cli/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)** installed and configured ([installation guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el))
 - **[AWS CDK v2](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)** installed ([getting started guide](https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el))
-- **[Amazon Bedrock model access](https://console.aws.amazon.com/bedrock/home#/modelaccess)** — enable Claude Sonnet 4 in your region
+- **[Amazon Bedrock model access](https://console.aws.amazon.com/bedrock/home#/modelaccess)** — enable Claude Sonnet 4.6 in your region (the agent calls it through the `global.anthropic.claude-sonnet-4-6` inference profile)
 
 ### Step 1: Clone and install
 
 ```bash
-git clone https://github.com/aws-samples/sample-why-agents-fail
-cd sample-why-agents-fail/stop-ai-agent-hallucinations/06-agentcore-production-demo
+git clone https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore
+cd why-agents-fail-sample-for-amazon-agentcore/06-agentcore-production-demo
 
 # Install local dependencies
 uv venv && uv pip install -r requirements.txt
@@ -96,7 +96,9 @@ cdk bootstrap   # Only needed once per AWS account/region
 cdk deploy HotelBookingAgentStack
 ```
 
-CDK will create all the AWS resources and output the ARNs you need. Note the `AgentRuntimeArn` from the output.
+CDK will create all the AWS resources and output the ARNs you need. Note the `AgentRuntimeArn`, `GatewayUrl` and `GatewayId` from the output.
+
+> **Runtime name:** the Runtime is named `HotelBookingAgent` (fixed in `cdk/agentcore/agentcore_runtime.py`), so you can't deploy two copies in the same account and region. The [boto3 demo](../06-agentcore-boto3-demo/) uses the same name: destroy one before deploying the other. If a Runtime with that name is stuck in `DELETE_FAILED`, `cdk deploy` fails with `AlreadyExists`; delete that Runtime first (for example `aws bedrock-agentcore-control delete-agent-runtime --agent-runtime-id <id>`).
 
 ### Step 3: Seed the hotel data
 
@@ -105,7 +107,7 @@ cd ..   # Back to 06-agentcore-production-demo/
 AWS_DEFAULT_REGION=us-east-1 uv run python seed_data.py
 ```
 
-This loads 10 hotels and 6 steering rules into [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+This loads 18 hotels and 6 steering rules into [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
 
 ### Step 4: Test the agent
 
@@ -117,6 +119,37 @@ aws bedrock-agentcore invoke-agent-runtime \
 ```
 
 Or open `test_agent_local.ipynb` in your IDE (VS Code, Kiro, or any editor with notebook support) to test with the local tools against the same DynamoDB tables.
+
+### Who can call the Gateway?
+
+The Gateway uses `AWS_IAM` inbound auth, so every MCP request must be signed with SigV4. Unsigned requests to the `GatewayUrl` are rejected. A caller without `bedrock-agentcore:InvokeGateway` can't call `book_hotel`, `process_payment` or `get_booking` directly and skip the agent's hooks.
+
+The agent signs its requests with [`mcp-proxy-for-aws`](https://pypi.org/project/mcp-proxy-for-aws/) (SigV4, service `bedrock-agentcore`) using the Runtime role, which may call this gateway only. That role may invoke Claude through one inference profile (`global.anthropic.claude-sonnet-4-6`) and nothing else in Bedrock. Your own client signs the same way (`pip install strands-agents==1.69.0 mcp-proxy-for-aws==2.0.1`):
+
+```python
+from mcp_proxy_for_aws.client import aws_iam_streamablehttp_client
+from strands.tools.mcp import MCPClient
+
+gateway = MCPClient(lambda: aws_iam_streamablehttp_client(
+    endpoint="<GatewayUrl from Step 2 output>", aws_region="us-east-1", aws_service="bedrock-agentcore"))
+```
+
+Your IAM principal needs this statement (use the `GatewayId` from the Step 2 output):
+
+```json
+{
+  "Effect": "Allow",
+  "Action": "bedrock-agentcore:InvokeGateway",
+  "Resource": "arn:aws:bedrock-agentcore:<region>:<account-id>:gateway/<GatewayId>"
+}
+```
+
+To check the security settings without deploying, run the 6 CDK tests from `cdk/` with its virtual environment active. They synthesize the stack and check: `AWS_IAM` on the Gateway, no `*` in IAM actions or resources, `InvokeGateway` limited to the gateway ARN, the trust policy's `aws:SourceAccount`, 7 arm64 Lambdas with 7 separate roles, and a read-only `get_booking`. No AWS credentials needed:
+
+```bash
+pip install pytest==9.2.0
+pytest tests/
+```
 
 ---
 
@@ -151,7 +184,7 @@ By default, it deploys in **lite mode** (30 documents, ~15 min build). For the f
 ### Step 3: Store Neo4j credentials
 
 1. Open the [AWS Secrets Manager Console](https://console.aws.amazon.com/secretsmanager/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
-2. Set values for these 4 secrets:
+2. Set values for these 3 secrets:
 
 | Secret name | Value | Where to find it |
 |-------------|-------|-----------------|
@@ -294,14 +327,14 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 ├── test_agent_local.ipynb          # Test locally before deploying
 ├── local_tools.py                  # Strands @tool functions (DynamoDB, for local testing)
 ├── config.py                       # Table names from environment
-├── seed_data.py                    # Seed hotels + steering rules
+├── seed_data.py                    # Seed 18 hotels + 6 steering rules
 ├── requirements.txt                # Local dependencies
 ├── agent_files/
 │   ├── booking_agent.py            # AgentCore Runtime entry point (connects to Gateway via MCP)
-│   └── requirements.txt            # Runtime dependencies
+│   └── requirements.txt            # Runtime dependencies (pinned)
 ├── lambda_tools/
 │   ├── search_available_hotels/    # DynamoDB scan with filters
-│   ├── book_hotel/                 # Create PENDING reservation
+│   ├── book_hotel/                 # Create PENDING reservation (one DynamoDB transaction)
 │   ├── get_booking/                # Read booking status
 │   ├── process_payment/            # PENDING → PAID
 │   ├── confirm_booking/            # PAID → CONFIRMED
@@ -318,8 +351,10 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 │   ├── app.py                      # Both stacks registered
 │   ├── stack.py                    # HotelBookingAgentStack
 │   ├── graphrag_stack.py           # GraphRAGStack
-│   └── agentcore/                  # CDK constructs
+│   ├── agentcore/                  # CDK constructs
+│   └── tests/test_security.py      # Synth-time security checks
 ├── create_deployment_package.sh    # Package agent for AgentCore Runtime
+└── AGENTS.md                       # Notes for coding agents
 ```
 
 ---
@@ -336,7 +371,7 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 | [Amazon S3](https://aws.amazon.com/s3/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | Hotel FAQ documents storage |
 | [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | Cross-stack parameter sharing |
 | [Strands Agents](https://github.com/strands-agents/sdk-python) | Open-source AI agent framework (tool calling, hooks) |
-| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | LLM provider (Claude Sonnet 4) |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | LLM provider (Claude Sonnet 4.6) |
 | [Neo4j AuraDB Free](https://neo4j.com/cloud/aura-free/) | Managed graph database for knowledge graph |
 | [neo4j-graphrag](https://neo4j.com/docs/neo4j-graphrag-python/current/) | Auto schema discovery ([SimpleKGPipeline](https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_kg_builder.html)) |
 | [Cypher](https://neo4j.com/docs/cypher-manual/current/) | Neo4j query language for graph traversal |
@@ -348,8 +383,8 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 Amazon Bedrock AgentCore provides [built-in observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) when the OpenTelemetry dependencies are included in the agent package. The agent's `requirements.txt` includes:
 
 ```
-strands-agents[otel]>=1.27.0
-aws-opentelemetry-distro>=0.7.0
+strands-agents[otel]==1.69.0
+aws-opentelemetry-distro==0.24.0
 ```
 
 With these dependencies, Amazon Bedrock AgentCore automatically instruments Strands Agents, capturing invocation logs, tool call traces (which Lambda was called, input/output, latency), and error tracking (failed tool calls, guardrail blocks) in [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
@@ -408,7 +443,9 @@ Both backends deliver sub-100ms warm latency, which means tool calls add minimal
 
 **Graph builder fails to connect:** Verify your [Neo4j AuraDB](https://neo4j.com/cloud/aura-free/) instance is running (not paused) and the URI/password in Secrets Manager are correct.
 
-**Model alternatives:** The agent defaults to [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) (Claude Sonnet 4) and also supports other providers via Strands (Anthropic, Ollama, or OpenAI). Change the model in `booking_agent.py`.
+**Model alternatives:** The agent defaults to [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) (Claude Sonnet 4.6) and also supports other providers via Strands (Anthropic, Ollama, or OpenAI). To switch Bedrock models, change `MODEL_ID` in `cdk/stack.py`: it sets both the agent's model and its Bedrock IAM permission. For other providers, change the model in `agent_files/booking_agent.py` and remove the Bedrock statement.
+
+**`AlreadyExists` for `HotelBookingAgent` on deploy:** another Runtime with that name exists in this account and region (a second copy of this stack, the boto3 demo, or one left in `DELETE_FAILED`). Delete it with `aws bedrock-agentcore-control delete-agent-runtime`, or run `cleanup.py` from the boto3 demo, then deploy again.
 
 **Clean up resources:** To avoid ongoing charges, destroy the stacks when done:
 
@@ -455,4 +492,4 @@ If you discover a potential security issue in this project, notify AWS/Amazon Se
 
 This library is licensed under the MIT-0 License. See the [LICENSE](../LICENSE) file for details.
 
-> Last updated: March 2026 | AWS CDK v2 | Strands Agents 1.27+ | Python 3.11+
+> Last updated: December 2026 | AWS CDK v2 | Strands Agents 1.69.0 | Python 3.11+

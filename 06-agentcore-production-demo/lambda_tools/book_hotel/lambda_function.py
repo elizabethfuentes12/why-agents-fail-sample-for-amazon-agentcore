@@ -45,18 +45,30 @@ def handler(event, context):
     bid = f"BK-{uuid.uuid4().hex[:8].upper()}"
     now = datetime.now().isoformat()
 
-    bookings_table.put_item(Item={
-        "booking_id": bid, "hotel_id": hotel_id, "hotel_name": hotel["name"],
-        "guest_name": guest_name, "check_in": check_in, "check_out": check_out,
-        "guests": guests, "nights": nights, "price_per_night": int(hotel["price_per_night"]),
-        "total_amount": total, "status": "PENDING", "created_at": now, "updated_at": now,
-    })
-
-    hotels_table.update_item(
-        Key={"hotel_id": hotel_id},
-        UpdateExpression="SET available_rooms = available_rooms - :one",
-        ExpressionAttributeValues={":one": 1},
-    )
+    # One transaction: take a room only if one is left, and write the booking with it.
+    try:
+        dynamodb.meta.client.transact_write_items(TransactItems=[
+            {"Update": {
+                "TableName": hotels_table.name,
+                "Key": {"hotel_id": hotel_id},
+                "UpdateExpression": "SET available_rooms = available_rooms - :one",
+                "ConditionExpression": "available_rooms > :zero",
+                "ExpressionAttributeValues": {":one": 1, ":zero": 0},
+            }},
+            {"Put": {
+                "TableName": bookings_table.name,
+                "Item": {
+                    "booking_id": bid, "hotel_id": hotel_id, "hotel_name": hotel["name"],
+                    "guest_name": guest_name, "check_in": check_in, "check_out": check_out,
+                    "guests": guests, "nights": nights, "price_per_night": int(hotel["price_per_night"]),
+                    "total_amount": total, "status": "PENDING", "created_at": now, "updated_at": now,
+                },
+            }},
+        ])
+    except dynamodb.meta.client.exceptions.TransactionCanceledException as e:
+        if e.response.get("CancellationReasons", [{}])[0].get("Code") != "ConditionalCheckFailed":
+            raise
+        return {"statusCode": 409, "body": f"ERROR: No rooms available at {hotel['name']}."}
 
     return {
         "statusCode": 200,

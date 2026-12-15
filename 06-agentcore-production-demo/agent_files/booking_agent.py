@@ -14,11 +14,12 @@ from bedrock_agentcore import BedrockAgentCoreApp
 from strands import Agent
 from strands.models import BedrockModel
 from strands.tools.mcp.mcp_client import MCPClient
-from mcp.client.streamable_http import streamablehttp_client
+from mcp_proxy_for_aws.client import aws_iam_streamablehttp_client
 
 # --- Configuration from CDK environment variables ---
 
 GATEWAY_URL = os.environ["GATEWAY_URL"]
+MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-sonnet-4-6")
 
 _region = os.environ.get("AWS_REGION", os.environ.get("AWS_DEFAULT_REGION", "us-east-1"))
 
@@ -121,10 +122,15 @@ app = BedrockAgentCoreApp()
 @app.entrypoint
 def invoke(payload, context=None):
     """Entry point for AgentCore Runtime invocations."""
-    model = BedrockModel(region_name=_region)
+    model = BedrockModel(model_id=MODEL_ID, region_name=_region)
     hooks = [BookingGuardrailsHook()]
 
-    mcp_client = MCPClient(lambda: streamablehttp_client(GATEWAY_URL))
+    # The Gateway requires SigV4 (AWS_IAM inbound auth), signed with the Runtime role.
+    mcp_client = MCPClient(
+        lambda: aws_iam_streamablehttp_client(
+            endpoint=GATEWAY_URL, aws_region=_region, aws_service="bedrock-agentcore"
+        )
+    )
 
     with mcp_client:
         tools = mcp_client.list_tools_sync()
