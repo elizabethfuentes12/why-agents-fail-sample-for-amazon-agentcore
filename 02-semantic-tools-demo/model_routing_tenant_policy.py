@@ -54,7 +54,7 @@ StrandsTelemetry().setup_console_exporter(out=trace_out, formatter=lambda span: 
 FAST = BedrockModel(model_id="us.amazon.nova-lite-v1:0", region_name="us-east-1")
 STRONG = BedrockModel(model_id="global.anthropic.claude-haiku-4-5-20251001-v1:0", region_name="us-east-1")
 BACKUP = OpenAIModel(model_id="gpt-4.1-mini")
-# Ergo always reasons and reasoning tokens count toward max_tokens; below 8192 the answer can come back empty
+# Ergo always reasons and reasoning tokens count toward max_tokens, so AWS recommends at least 8192
 ERGO = BedrockModel(model_id="global.amazon.ergo-1.0", region_name="us-east-1", max_tokens=8192)
 CANDIDATES = [
     RoutingCandidate(FAST, name="fast", description="Short factual questions and routine lookups.",
@@ -164,7 +164,7 @@ ask("acme-dev", "Write a Python function that checks an order id has the form A-
 
 print("\n=== 3. Fail over across providers, conversation kept ===")
 ask("acme", "Check order A-1002 too.")   # served on Amazon Bedrock, adds a tool call to the history
-# Simulate an Amazon Bedrock outage: every Bedrock candidate now point at a model id that does not exist
+# Simulate an Amazon Bedrock outage: every Bedrock candidate now points at a model id that does not exist
 for model in (FAST, STRONG, ERGO):
     model.update_config(model_id="us.amazon.model-that-does-not-exist-v1:0")
 ask("acme", "Which of the two orders I asked about arrives first? Look up A-1001 again to confirm.")

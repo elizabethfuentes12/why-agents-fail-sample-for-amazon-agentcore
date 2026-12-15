@@ -209,7 +209,7 @@ the `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0` inference profile
 ([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)).
 
 - The script adds it as a fourth candidate, `code`, on the global profile, with `max_tokens=8192`. Ergo always
-  reasons, and reasoning tokens count toward that limit, so a smaller limit can return an empty answer.
+  reasons, and reasoning tokens count toward that limit, so AWS recommends at least 8192.
 - The `acme-dev` tenant allows only global Amazon Bedrock profiles, so a code question goes to Ergo and never to OpenAI.
 - `regulated-bank` (US profiles only) still cannot use it. To offer Ergo there, add a second candidate on `us.amazon.ergo-1.0`.
 - The candidate is declared after the OpenAI backup, so the failover order shown above does not change. That
