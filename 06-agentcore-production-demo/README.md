@@ -120,7 +120,34 @@ Or open `test_agent_local.ipynb` in your IDE (VS Code, Kiro, or any editor with 
 
 ### Who can call the Gateway?
 
-The Gateway uses `AWS_IAM` inbound auth, so every MCP request must be signed with SigV4. Unsigned requests to the `GatewayUrl` are rejected, so a caller without `bedrock-agentcore:InvokeGateway` permission cannot call `book_hotel`, `process_payment` or `get_booking` directly and skip the agent's hooks. The agent signs its requests with [`mcp-proxy-for-aws`](https://pypi.org/project/mcp-proxy-for-aws/) (`aws_iam_streamablehttp_client`) using the Runtime role, which is allowed `bedrock-agentcore:InvokeGateway` on this gateway only. To call the Gateway from your own client, grant your IAM principal the same action on `arn:aws:bedrock-agentcore:<region>:<account-id>:gateway/<GatewayId>` and sign with the same client.
+The Gateway uses `AWS_IAM` inbound auth, so every MCP request must be signed with SigV4. Unsigned requests to the `GatewayUrl` are rejected. A caller without `bedrock-agentcore:InvokeGateway` can't call `book_hotel`, `process_payment` or `get_booking` directly and skip the agent's hooks.
+
+The agent signs its requests with [`mcp-proxy-for-aws`](https://pypi.org/project/mcp-proxy-for-aws/) using the Runtime role, which may call this gateway only. Your own client signs the same way (`pip install strands-agents==1.69.0 mcp-proxy-for-aws==2.0.1`):
+
+```python
+from mcp_proxy_for_aws.client import aws_iam_streamablehttp_client
+from strands.tools.mcp import MCPClient
+
+gateway = MCPClient(lambda: aws_iam_streamablehttp_client(
+    endpoint="<GatewayUrl from Step 2 output>", aws_region="us-east-1", aws_service="bedrock-agentcore"))
+```
+
+Your IAM principal needs this statement (use the `GatewayId` from the Step 2 output):
+
+```json
+{
+  "Effect": "Allow",
+  "Action": "bedrock-agentcore:InvokeGateway",
+  "Resource": "arn:aws:bedrock-agentcore:<region>:<account-id>:gateway/<GatewayId>"
+}
+```
+
+To check the security settings without deploying, run the CDK tests from `cdk/` with its virtual environment active:
+
+```bash
+pip install pytest==9.2.0
+pytest tests/
+```
 
 ---
 
@@ -322,7 +349,8 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 │   ├── app.py                      # Both stacks registered
 │   ├── stack.py                    # HotelBookingAgentStack
 │   ├── graphrag_stack.py           # GraphRAGStack
-│   └── agentcore/                  # CDK constructs
+│   ├── agentcore/                  # CDK constructs
+│   └── tests/test_security.py      # Synth-time security checks
 ├── create_deployment_package.sh    # Package agent for AgentCore Runtime
 ```
 
