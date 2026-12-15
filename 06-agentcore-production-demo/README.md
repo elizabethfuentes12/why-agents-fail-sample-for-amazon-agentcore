@@ -10,7 +10,7 @@ Apply anti-hallucination techniques from the previous demos in this series (01-0
 [![DynamoDB](https://img.shields.io/badge/DynamoDB-tables-orange.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 [![Neo4j](https://img.shields.io/badge/Neo4j-AuraDB-blue.svg?style=flat)](https://neo4j.com/cloud/aura-free/)
 
-This demo uses [Strands Agents](https://github.com/strands-agents/sdk-python) with [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Claude Sonnet 4).
+This demo uses [Strands Agents](https://github.com/strands-agents/sdk-python) with [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Claude Sonnet 4.6).
 
 > **Complexity note:** This guide uses [AWS CDK](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and core AWS services (Lambda, DynamoDB, S3, IAM). New to CDK? We recommend starting with the [CDK Workshop](https://cdkworkshop.com/) to build foundational knowledge, then returning to this guide.
 
@@ -42,7 +42,7 @@ Deploy first. Works without GraphRAG.
 | [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) Bookings | Reservation CRUD |
 | [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) SteeringRules | Business rules with STEER messages (changeable without redeploy) |
 | [Amazon Bedrock AgentCore Runtime](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | Agent connects to Gateway via MCP to discover and invoke tools |
-| [Amazon Bedrock AgentCore Gateway](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | MCP semantic routing to Lambda tools |
+| [Amazon Bedrock AgentCore Gateway](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | MCP semantic routing to Lambda tools, with `AWS_IAM` inbound auth (SigV4) |
 | 7 [AWS Lambda](https://aws.amazon.com/lambda/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) functions | search, book, get_booking, process_payment, confirm, cancel, validate |
 | Hard hooks (in agent) | Payment before confirm, cancellation window 48h (enforced at framework level) |
 
@@ -70,13 +70,13 @@ Before starting, make sure you have:
 - **[uv](https://docs.astral.sh/uv/)** package manager ([installation guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **[AWS CLI](https://aws.amazon.com/cli/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)** installed and configured ([installation guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el))
 - **[AWS CDK v2](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)** installed ([getting started guide](https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el))
-- **[Amazon Bedrock model access](https://console.aws.amazon.com/bedrock/home#/modelaccess)** — enable Claude Sonnet 4 in your region
+- **[Amazon Bedrock model access](https://console.aws.amazon.com/bedrock/home#/modelaccess)** — enable Claude Sonnet 4.6 in your region (the agent calls it through the `global.anthropic.claude-sonnet-4-6` inference profile)
 
 ### Step 1: Clone and install
 
 ```bash
-git clone https://github.com/aws-samples/sample-why-agents-fail
-cd sample-why-agents-fail/stop-ai-agent-hallucinations/06-agentcore-production-demo
+git clone https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore
+cd why-agents-fail-sample-for-amazon-agentcore/06-agentcore-production-demo
 
 # Install local dependencies
 uv venv && uv pip install -r requirements.txt
@@ -117,6 +117,10 @@ aws bedrock-agentcore invoke-agent-runtime \
 ```
 
 Or open `test_agent_local.ipynb` in your IDE (VS Code, Kiro, or any editor with notebook support) to test with the local tools against the same DynamoDB tables.
+
+### Who can call the Gateway?
+
+The Gateway uses `AWS_IAM` inbound auth, so every MCP request must be signed with SigV4. Unsigned requests to the `GatewayUrl` are rejected, so a caller without `bedrock-agentcore:InvokeGateway` permission cannot call `book_hotel`, `process_payment` or `get_booking` directly and skip the agent's hooks. The agent signs its requests with [`mcp-proxy-for-aws`](https://pypi.org/project/mcp-proxy-for-aws/) (`aws_iam_streamablehttp_client`) using the Runtime role, which is allowed `bedrock-agentcore:InvokeGateway` on this gateway only. To call the Gateway from your own client, grant your IAM principal the same action on `arn:aws:bedrock-agentcore:<region>:<account-id>:gateway/<GatewayId>` and sign with the same client.
 
 ---
 
@@ -336,7 +340,7 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 | [Amazon S3](https://aws.amazon.com/s3/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | Hotel FAQ documents storage |
 | [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) | Cross-stack parameter sharing |
 | [Strands Agents](https://github.com/strands-agents/sdk-python) | Open-source AI agent framework (tool calling, hooks) |
-| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | LLM provider (Claude Sonnet 4) |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/) | LLM provider (Claude Sonnet 4.6) |
 | [Neo4j AuraDB Free](https://neo4j.com/cloud/aura-free/) | Managed graph database for knowledge graph |
 | [neo4j-graphrag](https://neo4j.com/docs/neo4j-graphrag-python/current/) | Auto schema discovery ([SimpleKGPipeline](https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_kg_builder.html)) |
 | [Cypher](https://neo4j.com/docs/cypher-manual/current/) | Neo4j query language for graph traversal |
@@ -408,7 +412,7 @@ Both backends deliver sub-100ms warm latency, which means tool calls add minimal
 
 **Graph builder fails to connect:** Verify your [Neo4j AuraDB](https://neo4j.com/cloud/aura-free/) instance is running (not paused) and the URI/password in Secrets Manager are correct.
 
-**Model alternatives:** The agent defaults to [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) (Claude Sonnet 4) and also supports other providers via Strands (Anthropic, Ollama, or OpenAI). Change the model in `booking_agent.py`.
+**Model alternatives:** The agent defaults to [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) (Claude Sonnet 4.6) and also supports other providers via Strands (Anthropic, Ollama, or OpenAI). To switch Bedrock models, change `MODEL_ID` in `cdk/stack.py`: it sets both the agent's model and its Bedrock IAM permission. For other providers, change the model in `agent_files/booking_agent.py` and remove the Bedrock statement.
 
 **Clean up resources:** To avoid ongoing charges, destroy the stacks when done:
 
@@ -455,4 +459,4 @@ If you discover a potential security issue in this project, notify AWS/Amazon Se
 
 This library is licensed under the MIT-0 License. See the [LICENSE](../LICENSE) file for details.
 
-> Last updated: March 2026 | AWS CDK v2 | Strands Agents 1.27+ | Python 3.11+
+> Last updated: December 2026 | AWS CDK v2 | Strands Agents 1.69.0 | Python 3.11+

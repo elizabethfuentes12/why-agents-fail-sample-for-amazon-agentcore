@@ -43,7 +43,7 @@ class AgentCoreGateway(Construct):
                     supported_versions=["2025-03-26"],
                 ),
             ),
-            authorizer_type="NONE",
+            authorizer_type="AWS_IAM",
             role_arn=role_arn,
         )
 
@@ -55,29 +55,17 @@ class AgentCoreGateway(Construct):
             if s["name"] != "query_knowledge_graph" or graphrag_query_lambda_arn
         ]
 
-        lambda_role = iam.Role(
-            self,
-            "ToolLambdaRole",
-            assumed_by=iam.ServicePrincipal("lambda.amazonaws.com"),
-            managed_policies=[
-                iam.ManagedPolicy.from_aws_managed_policy_name(
-                    "service-role/AWSLambdaBasicExecutionRole"
-                ),
-            ],
-        )
-
-        lambda_role.add_to_policy(
-            iam.PolicyStatement(
-                actions=[
-                    "dynamodb:GetItem",
-                    "dynamodb:PutItem",
-                    "dynamodb:UpdateItem",
-                    "dynamodb:Scan",
-                    "dynamodb:Query",
-                ],
-                resources=[hotels_table_arn, bookings_table_arn, steering_rules_table_arn],
-            )
-        )
+        read = ["dynamodb:GetItem"]
+        read_write = ["dynamodb:GetItem", "dynamodb:UpdateItem"]
+        table_access = {
+            "search_available_hotels": {hotels_table_arn: ["dynamodb:Scan"]},
+            "book_hotel": {hotels_table_arn: read_write, bookings_table_arn: ["dynamodb:PutItem"]},
+            "get_booking": {bookings_table_arn: read},
+            "process_payment": {bookings_table_arn: read_write},
+            "confirm_booking": {bookings_table_arn: read_write},
+            "cancel_booking": {bookings_table_arn: read_write, hotels_table_arn: ["dynamodb:UpdateItem"]},
+            "validate_booking_rules": {bookings_table_arn: read, steering_rules_table_arn: ["dynamodb:Scan"]},
+        }
 
         env = {
             "HOTELS_TABLE": hotels_table_name,
@@ -98,14 +86,16 @@ class AgentCoreGateway(Construct):
                     self,
                     f"Tool-{tool_name}",
                     function_name=f"hotel-booking-{tool_name}",
-                    runtime=_lambda.Runtime.PYTHON_3_11,
+                    runtime=_lambda.Runtime.PYTHON_3_13,
+                    architecture=_lambda.Architecture.ARM_64,
                     handler="lambda_function.handler",
                     code=_lambda.Code.from_asset(f"../lambda_tools/{tool_name}"),
                     environment=env,
-                    role=lambda_role,
                     timeout=cdk.Duration.seconds(30),
                     memory_size=256,
                 )
+                for table_arn, actions in table_access.get(tool_name, {}).items():
+                    fn.add_to_role_policy(iam.PolicyStatement(actions=actions, resources=[table_arn]))
 
             tool_definition = agentcore.CfnGatewayTarget.ToolDefinitionProperty(
                 name=schema["name"],

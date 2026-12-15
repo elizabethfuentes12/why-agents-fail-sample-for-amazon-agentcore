@@ -7,6 +7,10 @@ from constructs import Construct
 from agentcore import AgentCoreGateway, AgentCoreRole, AgentCoreRuntime
 
 
+MODEL_ID = "global.anthropic.claude-sonnet-4-6"
+MODEL_NAME = MODEL_ID.removeprefix("global.")
+
+
 class HotelBookingAgentStack(cdk.Stack):
     def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
@@ -52,11 +56,15 @@ class HotelBookingAgentStack(cdk.Stack):
 
         bookings_table.grant_read_data(execution_role.role)
 
-        # Allow the agent to invoke Amazon Bedrock models (Claude Sonnet 4).
+        # Allow the agent to invoke Claude Sonnet 4.6 through the global inference profile only.
         execution_role.role.add_to_policy(
             cdk.aws_iam.PolicyStatement(
                 actions=["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
-                resources=["*"],
+                resources=[
+                    f"arn:aws:bedrock:{self.region}:{self.account}:inference-profile/{MODEL_ID}",
+                    f"arn:aws:bedrock:*::foundation-model/{MODEL_NAME}",
+                    f"arn:aws:bedrock:::foundation-model/{MODEL_NAME}",
+                ],
             )
         )
 
@@ -79,6 +87,14 @@ class HotelBookingAgentStack(cdk.Stack):
             graphrag_query_lambda_arn=graphrag_query_lambda_arn,
         )
 
+        # The Gateway uses AWS_IAM inbound auth; the agent may invoke this gateway only.
+        execution_role.role.add_to_policy(
+            cdk.aws_iam.PolicyStatement(
+                actions=["bedrock-agentcore:InvokeGateway"],
+                resources=[gateway.gateway.attr_gateway_arn],
+            )
+        )
+
         # --- AgentCore Runtime (connects to Gateway via MCP) ---
 
         runtime = AgentCoreRuntime(
@@ -89,6 +105,7 @@ class HotelBookingAgentStack(cdk.Stack):
                 "AWS_REGION": self.region,
                 "BOOKINGS_TABLE": bookings_table.table_name,
                 "GATEWAY_URL": gateway.gateway.attr_gateway_url,
+                "MODEL_ID": MODEL_ID,
             },
         )
 
