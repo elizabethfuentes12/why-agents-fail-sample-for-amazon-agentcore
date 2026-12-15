@@ -4,7 +4,8 @@
 
 One agent, one tool set, one tracing setup. The router's strategy does three jobs:
 
-1. Route: easy requests go to a fast model, hard ones to a stronger model (ClassifierStrategy).
+1. Route: easy requests go to a fast model, hard ones to a stronger model, code to Amazon Ergo-1.0
+   (ClassifierStrategy).
 2. Fail over: when Amazon Bedrock fails, the next call moves to OpenAI (FallbackStrategy), and the
    conversation, including earlier tool calls, carries over because candidates are stateless.
 3. Tenant policy: each candidate declares its provider and inference scope in metadata. The strategy
@@ -49,10 +50,12 @@ TRACE_FILE = os.path.join(tempfile.gettempdir(), "tenant_policy_traces.jsonl")
 trace_out = open(TRACE_FILE, "wt")
 StrandsTelemetry().setup_console_exporter(out=trace_out, formatter=lambda span: span.to_json(indent=None) + linesep)
 
-# Three candidates: two on Amazon Bedrock, one external backup on OpenAI
+# Four candidates: three on Amazon Bedrock, one external backup on OpenAI
 FAST = BedrockModel(model_id="us.amazon.nova-lite-v1:0", region_name="us-east-1")
 STRONG = BedrockModel(model_id="global.anthropic.claude-haiku-4-5-20251001-v1:0", region_name="us-east-1")
 BACKUP = OpenAIModel(model_id="gpt-4.1-mini")
+# Ergo always reasons and reasoning tokens count toward max_tokens; below 8192 the answer can come back empty
+ERGO = BedrockModel(model_id="global.amazon.ergo-1.0", region_name="us-east-1", max_tokens=8192)
 CANDIDATES = [
     RoutingCandidate(FAST, name="fast", description="Short factual questions and routine lookups.",
                      metadata={"provider": "bedrock", "inference": "us", "role": "primary"}),
@@ -60,6 +63,9 @@ CANDIDATES = [
                      metadata={"provider": "bedrock", "inference": "global", "role": "primary"}),
     RoutingCandidate(BACKUP, name="backup", description="Backup when Amazon Bedrock is unavailable.",
                      metadata={"provider": "openai", "inference": "external", "role": "backup"}),
+    # Declared after the backup so failover order (Bedrock -> OpenAI) is unchanged
+    RoutingCandidate(ERGO, name="code", description="Writing, reviewing, or debugging code.",
+                     metadata={"provider": "bedrock", "inference": "global", "role": "primary"}),
 ]
 
 # Which candidates each tenant may use
@@ -67,6 +73,7 @@ TENANT_POLICIES = {
     "acme": {"providers": {"bedrock", "openai"}, "inference": {"us", "global", "external"}},
     "regulated-bank": {"providers": {"bedrock"}, "inference": {"us"}},   # regional inference, no external APIs
     "eu-health": {"providers": {"bedrock"}, "inference": {"eu"}},        # nothing in this router qualifies
+    "acme-dev": {"providers": {"bedrock"}, "inference": {"global"}},     # internal developers, Bedrock only
 }
 
 
@@ -153,11 +160,12 @@ ask("acme", "Order A-1001 arrived damaged. The customer wants either a full refu
 print("\n=== 2. Tenant policy: same router, different tenants ===")
 ask("regulated-bank", "What is the status of order A-1002?")
 ask("eu-health", "What is the status of order A-1001?")
+ask("acme-dev", "Write a Python function that checks an order id has the form A- followed by four digits.")
 
 print("\n=== 3. Fail over across providers, conversation kept ===")
 ask("acme", "Check order A-1002 too.")   # served on Amazon Bedrock, adds a tool call to the history
-# Simulate an Amazon Bedrock outage: both Bedrock candidates now point at a model id that does not exist
-for model in (FAST, STRONG):
+# Simulate an Amazon Bedrock outage: every Bedrock candidate now point at a model id that does not exist
+for model in (FAST, STRONG, ERGO):
     model.update_config(model_id="us.amazon.model-that-does-not-exist-v1:0")
 ask("acme", "Which of the two orders I asked about arrives first? Look up A-1001 again to confirm.")
 ask("regulated-bank", "What is the status of order A-1001?")   # no allowed fallback: the error surfaces

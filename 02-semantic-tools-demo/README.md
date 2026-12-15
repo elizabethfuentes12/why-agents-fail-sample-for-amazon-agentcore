@@ -68,7 +68,7 @@ The last part of the notebook (and `chat.py`) adds a **session manager**: `Snaps
 
 ### Prerequisites
 
-- Python 3.9+
+- Python 3.12+
 - An AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access (Claude Haiku + Nova 2 embeddings). **No external API key is needed.**
 - A running Neo4j with the hotel graph (built in [Demo 01](../01-graphrag-demo/); inside Workshop Studio it is restored from a dump). The three Neo4j hotel tools need it; the rest of the pool runs without it.
 
@@ -161,7 +161,8 @@ AWS_PROFILE=<profile> AWS_REGION=us-east-1 python chat_decider.py
 `model_routing_tenant_policy.py` puts three production concerns on one Strands `ModelRouter`, with one tool
 set and one tracing setup:
 
-- **Route**: `ClassifierStrategy` sends short lookups to Amazon Nova Lite and reasoning requests to Claude Haiku 4.5.
+- **Route**: `ClassifierStrategy` sends short lookups to Amazon Nova Lite, reasoning requests to Claude Haiku 4.5,
+  and code requests to Amazon Ergo-1.0.
 - **Fail over**: after a failed call, `FallbackStrategy` moves to the next allowed candidate, here from Amazon
   Bedrock to OpenAI `gpt-4.1-mini`. Candidates are stateless, so the conversation, including earlier tool calls,
   carries over.
@@ -174,11 +175,12 @@ The policy is a routing strategy, not a `BeforeModelCallEvent` hook. The router 
 hook runs, so a hook cannot see which model will serve the call.
 
 ```bash
-# needs OPENAI_API_KEY in .env, and Bedrock access to Nova Lite and Claude Haiku 4.5 (us. and global. profiles)
+# needs OPENAI_API_KEY in .env, and Bedrock access to Nova Lite, Claude Haiku 4.5 (us. and global. profiles),
+# and Amazon Ergo-1.0 (global. profile)
 AWS_PROFILE=<profile> AWS_REGION=us-east-1 .venv/bin/python model_routing_tenant_policy.py
 ```
 
-The script simulates a Bedrock outage by pointing both Bedrock candidates at a model id that does not exist
+The script simulates a Bedrock outage by pointing every Bedrock candidate at a model id that does not exist
 (`update_config`). It prints the answers, the audit records, and every model call from the traces
 (`gen_ai.request.model`). Typical output of the failover part, tested on 3-Nov-2026 with Strands 1.58.0:
 
@@ -197,6 +199,21 @@ The script simulates a Bedrock outage by pointing both Bedrock candidates at a m
 `acme` fails over to OpenAI, which answers from the Bedrock part of the conversation and calls the tool
 itself. `regulated-bank` has no allowed fallback, so the Bedrock error surfaces instead. `ModelRouter` and its
 strategies are marked provisional in Strands 1.58.0, so pin the SDK.
+
+### Why add Amazon Ergo-1.0 as a routing candidate?
+
+[Amazon Ergo-1.0](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) is an
+open-weight Amazon model for code and agentic tasks, generally available on Amazon Bedrock since 1-Dec-2026, at
+$1.00 input / $3.00 output per million tokens on the global profile. It has no in-Region endpoint: call it through
+the `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0` inference profile
+([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)).
+
+- The script adds it as a fourth candidate, `code`, on the global profile, with `max_tokens=8192`. Ergo always
+  reasons, and reasoning tokens count toward that limit, so a smaller limit can return an empty answer.
+- The `acme-dev` tenant allows only global Amazon Bedrock profiles, so a code question goes to Ergo and never to OpenAI.
+- `regulated-bank` (US profiles only) still cannot use it. To offer Ergo there, add a second candidate on `us.amazon.ergo-1.0`.
+- The candidate is declared after the OpenAI backup, so the failover order shown above does not change. That
+  output was captured before Ergo was added.
 
 ## How It Works
 
