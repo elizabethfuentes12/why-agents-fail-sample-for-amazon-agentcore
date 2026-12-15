@@ -17,7 +17,7 @@ Hotel booking agent (Strands Agents on Amazon Bedrock AgentCore Runtime) that ca
 
 - Tests: `cd cdk && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt pytest==9.2.0 && pytest tests/`
 - Package agent (no Docker, uv builds arm64 wheels): `./create_deployment_package.sh`
-- Deploy: `cd cdk && cdk deploy HotelBookingAgentStack`; seed: `AWS_DEFAULT_REGION=us-east-1 python seed_data.py`
+- Deploy: `cd cdk && cdk deploy HotelBookingAgentStack`; seed (18 hotels, 6 rules): `AWS_DEFAULT_REGION=us-east-1 python seed_data.py`
 - Destroy: `cdk destroy HotelBookingAgentStack`
 
 ## Environment
@@ -29,7 +29,7 @@ Python 3.11+, uv, AWS CDK v2, AWS credentials via `AWS_PROFILE` (never write pro
 - Gateway auth is `AWS_IAM`. Unsigned requests get HTTP 401. Callers need `bedrock-agentcore:InvokeGateway` on the gateway ARN. Do not go back to `NONE`.
 - Do not add `*` actions or resources to IAM policies; `test_no_wildcard_actions_or_resources` fails on it.
 - Tool names through the Gateway look like `book-hotel___book_hotel`.
-- The Runtime name `HotelBookingAgent` is fixed in `agentcore_runtime.py`. If a previous runtime with that name is stuck in `DELETE_FAILED` or still exists, `cdk deploy` fails with `AlreadyExists`. Delete the old runtime or change the name.
+- The Runtime name `HotelBookingAgent` is fixed in `agentcore_runtime.py`. If a previous runtime with that name is stuck in `DELETE_FAILED` or still exists, `cdk deploy` fails with `AlreadyExists`. Delete the old runtime or change the name. `06-agentcore-boto3-demo` uses the same name, so never keep both deployed in one account and region.
 
 ## State
 

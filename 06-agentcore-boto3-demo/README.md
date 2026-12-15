@@ -360,6 +360,8 @@ uv run python cleanup.py
 
 This removes: DynamoDB tables, Lambda functions, AgentCore Gateway + targets, AgentCore Runtime, IAM roles, and the S3 bucket used for agent deployment.
 
+> **Name collision:** this demo and the [CDK demo](../06-agentcore-production-demo/) both create a Runtime named `HotelBookingAgent`. Run only one of them per account and region, and clean up the first before deploying the other.
+
 > **Skip this if you are using an AWS-provided workshop account**, because it is cleaned up automatically.
 
 ---
