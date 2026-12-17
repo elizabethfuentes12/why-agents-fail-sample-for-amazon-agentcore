@@ -31,6 +31,9 @@ import aws_cdk.aws_stepfunctions_tasks as sfn_tasks
 import aws_cdk.custom_resources as cr
 from constructs import Construct
 
+LLM_MODEL_ID = "global.anthropic.claude-sonnet-4-6"
+EMBEDDING_MODEL_ID = "amazon.nova-2-multimodal-embeddings-v1:0"
+
 
 class GraphRAGStack(cdk.Stack):
     def __init__(self, scope: Construct, id: str, **kwargs) -> None:
@@ -67,11 +70,13 @@ class GraphRAGStack(cdk.Stack):
             auto_delete_objects=True,
             versioned=True,
             encryption=s3.BucketEncryption.S3_MANAGED,
+            block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            enforce_ssl=True,
         )
 
         s3_deployment.BucketDeployment(
             self, "UploadHotelFaqs",
-            sources=[s3_deployment.Source.asset("../data")],
+            sources=[s3_deployment.Source.asset("../../01-faq-graphrag-demo/hotel-faqs.zip")],
             destination_bucket=docs_bucket,
             destination_key_prefix="hotel-faqs/",
         )
@@ -81,7 +86,8 @@ class GraphRAGStack(cdk.Stack):
         build_lambda = _lambda.Function(
             self, "BuildGraph",
             function_name="graphrag-build-graph",
-            runtime=_lambda.Runtime.PYTHON_3_11,
+            runtime=_lambda.Runtime.PYTHON_3_13,
+            architecture=_lambda.Architecture.ARM_64,
             handler="lambda_function.handler",
             code=_lambda.Code.from_asset("../lambda_tools/build_graph/package"),
             timeout=cdk.Duration.minutes(15),
@@ -100,12 +106,7 @@ class GraphRAGStack(cdk.Stack):
         neo4j_uri_secret.grant_read(build_lambda)
         neo4j_user.grant_read(build_lambda)
         neo4j_password.grant_read(build_lambda)
-        build_lambda.add_to_role_policy(
-            iam.PolicyStatement(
-                actions=["bedrock:InvokeModel"],
-                resources=["*"],
-            )
-        )
+        build_lambda.add_to_role_policy(self._bedrock_statement())
 
         # --- Graph Build Trigger ---
 
@@ -124,7 +125,8 @@ class GraphRAGStack(cdk.Stack):
         query_lambda = _lambda.Function(
             self, "QueryKnowledgeGraph",
             function_name="graphrag-query-knowledge-graph",
-            runtime=_lambda.Runtime.PYTHON_3_11,
+            runtime=_lambda.Runtime.PYTHON_3_13,
+            architecture=_lambda.Architecture.ARM_64,
             handler="lambda_function.handler",
             code=_lambda.Code.from_asset("../lambda_tools/query_knowledge_graph/package"),
             timeout=cdk.Duration.seconds(30),
@@ -173,6 +175,19 @@ class GraphRAGStack(cdk.Stack):
             ),
         )
 
+    def _bedrock_statement(self):
+        """InvokeModel on the extraction model (global inference profile) and the embedding model only."""
+        llm_name = LLM_MODEL_ID.removeprefix("global.")
+        return iam.PolicyStatement(
+            actions=["bedrock:InvokeModel"],
+            resources=[
+                f"arn:aws:bedrock:{self.region}:{self.account}:inference-profile/{LLM_MODEL_ID}",
+                f"arn:aws:bedrock:*::foundation-model/{llm_name}",
+                f"arn:aws:bedrock:::foundation-model/{llm_name}",
+                f"arn:aws:bedrock:{self.region}::foundation-model/{EMBEDDING_MODEL_ID}",
+            ],
+        )
+
     def _create_step_functions_pipeline(
         self, build_lambda, docs_bucket, max_docs,
         neo4j_uri_secret, neo4j_user, neo4j_password,
@@ -188,7 +203,8 @@ class GraphRAGStack(cdk.Stack):
             batch_lambda = _lambda.Function(
                 self, f"BuildBatch{batch_start}",
                 function_name=f"graphrag-build-batch-{batch_start}",
-                runtime=_lambda.Runtime.PYTHON_3_11,
+                runtime=_lambda.Runtime.PYTHON_3_13,
+                architecture=_lambda.Architecture.ARM_64,
                 handler="lambda_function.handler",
                 code=_lambda.Code.from_asset("../lambda_tools/build_graph/package"),
                 timeout=cdk.Duration.minutes(15),
@@ -209,12 +225,7 @@ class GraphRAGStack(cdk.Stack):
             neo4j_uri_secret.grant_read(batch_lambda)
             neo4j_user.grant_read(batch_lambda)
             neo4j_password.grant_read(batch_lambda)
-            batch_lambda.add_to_role_policy(
-                iam.PolicyStatement(
-                    actions=["bedrock:InvokeModel"],
-                    resources=["*"],
-                )
-            )
+            batch_lambda.add_to_role_policy(self._bedrock_statement())
 
             step = sfn_tasks.LambdaInvoke(
                 self, f"ProcessBatch{batch_start}",

@@ -4,7 +4,7 @@ Triggered as a CDK Custom Resource after BucketDeployment completes.
 Uses SimpleKGPipeline from neo4j-graphrag to auto-discover schema.
 
 Based on the proven approach from 01-faq-graphrag-demo/build_graph.py.
-Uses Amazon Bedrock (Claude Sonnet 4 for extraction, Nova 2 for embeddings).
+Uses Amazon Bedrock (Claude Sonnet 4.6 for extraction, Nova 2 for embeddings).
 """
 
 import asyncio
@@ -34,7 +34,7 @@ NEO4J_PASSWORD_SECRET_ARN = os.environ["NEO4J_PASSWORD_SECRET_ARN"]
 # --- Amazon Bedrock wrappers that neo4j-graphrag's pipeline requires ---
 
 class BedrockLLM(LLMInterface):
-    """Claude Sonnet 4 via the Bedrock Converse API (entity extraction)."""
+    """Claude Sonnet 4.6 via the Bedrock Converse API (entity extraction)."""
 
     def __init__(self, model_id="global.anthropic.claude-sonnet-4-6", region=AWS_REGION):
         self.model_id = model_id

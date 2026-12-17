@@ -1,1 +1,2 @@
-neo4j-graphrag[openai]>=1.13.0
+neo4j-graphrag==1.24.0
+neo4j==6.4.1

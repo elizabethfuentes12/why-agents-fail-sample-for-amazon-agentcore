@@ -17,6 +17,7 @@ Hotel booking agent (Strands Agents on Amazon Bedrock AgentCore Runtime) that ca
 
 - Tests: `cd cdk && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt pytest==9.2.0 && pytest tests/`
 - Package agent (no Docker, uv builds arm64 wheels): `./create_deployment_package.sh`
+- Optional GraphRAG stack: `./create_graphrag_packages.sh`, then `cd cdk && INCLUDE_GRAPHRAG=1 cdk deploy GraphRAGStack` (docs come from `../01-faq-graphrag-demo/hotel-faqs.zip`)
 - Deploy: `cd cdk && cdk deploy HotelBookingAgentStack`; seed (18 hotels, 6 rules): `AWS_DEFAULT_REGION=us-east-1 python seed_data.py`
 - Destroy: `cdk destroy HotelBookingAgentStack`
 

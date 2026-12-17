@@ -168,7 +168,10 @@ GraphRAG adds a knowledge graph for answering questions about hotel amenities, p
 
 ### Step 2: Deploy the GraphRAG stack
 
+From `06-agentcore-production-demo/`, build the two Lambda packages (ARM64 wheels via uv, no Docker), then deploy:
+
 ```bash
+./create_graphrag_packages.sh
 cd cdk
 source .venv/bin/activate
 INCLUDE_GRAPHRAG=1 cdk deploy GraphRAGStack
@@ -176,7 +179,7 @@ INCLUDE_GRAPHRAG=1 cdk deploy GraphRAGStack
 
 This creates:
 - [AWS Lambda](https://aws.amazon.com/lambda/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) functions (graph builder + query)
-- [Amazon S3](https://aws.amazon.com/s3/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) bucket with 300 hotel FAQ documents auto-uploaded
+- [Amazon S3](https://aws.amazon.com/s3/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) bucket (private, TLS only) with the 300 hotel FAQ documents from `../01-faq-graphrag-demo/hotel-faqs.zip` auto-uploaded
 - [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) secrets (empty; you fill them next)
 
 By default, it deploys in **lite mode** (30 documents, ~15 min build). For the full dataset, see [Full Mode (300 documents)](#full-mode-300-documents) below.
@@ -204,12 +207,13 @@ aws lambda invoke --function-name graphrag-build-graph \
     /tmp/build-graph-output.json && cat /tmp/build-graph-output.json
 ```
 
-The Lambda reads the 30 hotel FAQ documents from [Amazon S3](https://aws.amazon.com/s3/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), calls [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Claude Sonnet 4 for extraction, Nova 2 for embeddings) to extract entities, and loads them into your [Neo4j AuraDB](https://neo4j.com/cloud/aura-free/) instance.
+The Lambda reads the 30 hotel FAQ documents from [Amazon S3](https://aws.amazon.com/s3/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), calls [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Claude Sonnet 4.6 for extraction, Nova 2 for embeddings) to extract entities, and loads them into your [Neo4j AuraDB](https://neo4j.com/cloud/aura-free/) instance.
 
 ### Step 5: Connect GraphRAG to the booking agent
 
+From `cdk/`:
+
 ```bash
-cd cdk
 cdk deploy HotelBookingAgentStack \
     -c graphrag_query_lambda_arn=<QueryLambdaArn from GraphRAGStack output>
 ```
@@ -354,6 +358,7 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 │   ├── agentcore/                  # CDK constructs
 │   └── tests/test_security.py      # Synth-time security checks
 ├── create_deployment_package.sh    # Package agent for AgentCore Runtime
+├── create_graphrag_packages.sh     # Package the GraphRAG Lambdas (optional stack)
 └── AGENTS.md                       # Notes for coding agents
 ```
 
