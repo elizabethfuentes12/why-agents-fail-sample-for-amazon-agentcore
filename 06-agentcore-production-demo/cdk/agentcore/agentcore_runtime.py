@@ -39,7 +39,7 @@ class AgentCoreRuntime(Construct):
                         )
                     ),
                     entry_point=["booking_agent.py"],
-                    runtime="PYTHON_3_11",
+                    runtime="PYTHON_3_13",
                 )
             ),
             network_configuration=agentcore.CfnRuntime.NetworkConfigurationProperty(

@@ -7,10 +7,10 @@ cd agent_files
 # Remove any existing deployment package to start fresh
 rm -rf deployment_package deployment_package.zip
 
-# Install Python dependencies for AWS Lambda ARM64 architecture
+# Install Python dependencies for the AgentCore Runtime (ARM64, Python 3.13)
 uv pip install \
   --python-platform aarch64-manylinux2014 \
-  --python-version 3.11 \
+  --python-version 3.13 \
   --target=deployment_package \
   --only-binary=:all: \
   -r requirements.txt
