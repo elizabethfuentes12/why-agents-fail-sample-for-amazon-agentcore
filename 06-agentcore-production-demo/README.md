@@ -4,7 +4,7 @@
 
 Apply anti-hallucination techniques from the previous demos in this series (01-05) and deploy them to production using [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), [Amazon DynamoDB](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), and [Neo4j AuraDB](https://neo4j.com/cloud/aura-free/).
 
-[![Python](https://img.shields.io/badge/Python-3.11-green.svg?style=flat)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.13-green.svg?style=flat)](https://python.org)
 [![AgentCore](https://img.shields.io/badge/Bedrock-AgentCore-orange.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 [![CDK](https://img.shields.io/badge/AWS_CDK-v2-blue.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 [![DynamoDB](https://img.shields.io/badge/DynamoDB-tables-orange.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/dynamodb/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
@@ -66,7 +66,7 @@ Deploy separately when ready. Connects to Stack 1 via [AWS Systems Manager Param
 
 Before starting, make sure you have:
 
-- **[Python](https://python.org/downloads) 3.11+** installed ([download here](https://python.org/downloads))
+- **[Python](https://python.org/downloads) 3.13+** installed ([download here](https://python.org/downloads))
 - **[uv](https://docs.astral.sh/uv/)** package manager ([installation guide](https://docs.astral.sh/uv/getting-started/installation/))
 - **[AWS CLI](https://aws.amazon.com/cli/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)** installed and configured ([installation guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el))
 - **[AWS CDK v2](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)** installed ([getting started guide](https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el))
@@ -497,4 +497,4 @@ If you discover a potential security issue in this project, notify AWS/Amazon Se
 
 This library is licensed under the MIT-0 License. See the [LICENSE](../LICENSE) file for details.
 
-> Last updated: December 2026 | AWS CDK v2 | Strands Agents 1.69.0 | Python 3.11+
+> Last updated: December 2026 | AWS CDK v2 | Strands Agents 1.69.0 | Python 3.13+

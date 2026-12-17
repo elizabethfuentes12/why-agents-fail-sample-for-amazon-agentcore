@@ -12,6 +12,7 @@ from aws_cdk.assertions import Match, Template
 CDK_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(CDK_DIR))
 from stack import HotelBookingAgentStack  # noqa: E402
+from graphrag_stack import GraphRAGStack  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +30,16 @@ def template():
         os.chdir(cwd)
         if created:
             package.unlink()
+
+
+@pytest.fixture(scope="module")
+def graphrag_template():
+    cwd = os.getcwd()
+    os.chdir(CDK_DIR)
+    try:
+        yield Template.from_stack(GraphRAGStack(cdk.App(), "GraphRAGStack"))
+    finally:
+        os.chdir(cwd)
 
 
 def _as_list(value):
@@ -77,3 +88,23 @@ def test_get_booking_is_read_only(template):
     policies = [v for k, v in template.find_resources("AWS::IAM::Policy").items() if "getbooking" in k.lower()]
     assert len(policies) == 1
     assert policies[0]["Properties"]["PolicyDocument"]["Statement"][0]["Action"] == "dynamodb:GetItem"
+
+
+def test_graphrag_bedrock_scoped_and_docs_bucket_private(graphrag_template):
+    statements = [s for p in graphrag_template.find_resources("AWS::IAM::Policy").values()
+                  for s in p["Properties"]["PolicyDocument"]["Statement"]]
+    invoke = [s for s in statements if "bedrock:InvokeModel" in _as_list(s["Action"])]
+    assert invoke
+    for statement in invoke:
+        resources = _as_list(statement["Resource"])
+        assert "*" not in resources, statement
+        assert all("foundation-model/" in json.dumps(r) or "inference-profile/" in json.dumps(r) for r in resources), statement
+    buckets = graphrag_template.find_resources("AWS::S3::Bucket")
+    assert buckets
+    for name, bucket in buckets.items():
+        assert bucket["Properties"]["PublicAccessBlockConfiguration"] == {
+            "BlockPublicAcls": True, "BlockPublicPolicy": True, "IgnorePublicAcls": True, "RestrictPublicBuckets": True,
+        }, name
+    graphrag_template.has_resource_properties("AWS::S3::BucketPolicy", {"PolicyDocument": {"Statement": Match.array_with([
+        Match.object_like({"Effect": "Deny", "Condition": {"Bool": {"aws:SecureTransport": "false"}}}),
+    ])}})

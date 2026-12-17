@@ -23,7 +23,7 @@ Hotel booking agent (Strands Agents on Amazon Bedrock AgentCore Runtime) that ca
 
 ## Environment
 
-Python 3.11+, uv, AWS CDK v2, AWS credentials via `AWS_PROFILE` (never write profile names or account IDs in the repo). Needs Bedrock access to Claude Sonnet 4.6 (`global.anthropic.claude-sonnet-4-6`).
+Python 3.13+, uv, AWS CDK v2, AWS credentials via `AWS_PROFILE` (never write profile names or account IDs in the repo). Needs Bedrock access to Claude Sonnet 4.6 (`global.anthropic.claude-sonnet-4-6`).
 
 ## Conventions and gotchas
 
