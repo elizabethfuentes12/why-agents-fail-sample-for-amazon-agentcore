@@ -164,7 +164,7 @@ set and one tracing setup:
 - **Route**: `ClassifierStrategy` sends short lookups to Amazon Nova Lite, reasoning requests to Claude Haiku 4.5,
   and code requests to Amazon Ergo-1.0.
 - **Fail over**: after a failed call, `FallbackStrategy` moves to the next allowed candidate, here from Amazon
-  Bedrock to OpenAI `gpt-4.1-mini`. Candidates are stateless, so the conversation, including earlier tool calls,
+  Bedrock to OpenAI `gpt-6-luna`. Candidates are stateless, so the conversation, including earlier tool calls,
   carries over.
 - **Tenant policy**: each `RoutingCandidate` declares `provider` and `inference` in `metadata`. The tenant
   travels in `invocation_state`. `TenantPolicyStrategy` offers each tenant only the candidates its policy allows,
@@ -192,8 +192,8 @@ The script simulates a Bedrock outage by pointing every Bedrock candidate at a m
 
   ERROR us.amazon.model-that-does-not-exist-v1:0
   ERROR us.amazon.model-that-does-not-exist-v1:0
-  OK    gpt-4.1-mini
-  OK    gpt-4.1-mini
+  OK    gpt-6-luna
+  OK    gpt-6-luna
 ```
 
 `acme` fails over to OpenAI, which answers from the Bedrock part of the conversation and calls the tool
