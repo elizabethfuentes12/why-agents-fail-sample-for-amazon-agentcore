@@ -22,7 +22,7 @@ load_dotenv()
 
 MODEL = OpenAIModel(
     client_args={"api_key": os.environ["OPENAI_API_KEY"]},
-    model_id="gpt-4.1-mini",
+    model_id="gpt-6-luna",
     params={"temperature": 0},
 )
 PROMPT = "You are a travel assistant. Keep answers to one sentence."

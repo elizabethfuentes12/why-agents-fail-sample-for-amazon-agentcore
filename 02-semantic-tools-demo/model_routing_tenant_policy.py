@@ -53,7 +53,7 @@ StrandsTelemetry().setup_console_exporter(out=trace_out, formatter=lambda span: 
 # Four candidates: three on Amazon Bedrock, one external backup on OpenAI
 FAST = BedrockModel(model_id="us.amazon.nova-lite-v1:0", region_name="us-east-1")
 STRONG = BedrockModel(model_id="global.anthropic.claude-haiku-4-5-20251001-v1:0", region_name="us-east-1")
-BACKUP = OpenAIModel(model_id="gpt-4.1-mini")
+BACKUP = OpenAIModel(model_id="gpt-6-luna")
 # Ergo always reasons and reasoning tokens count toward max_tokens, so AWS recommends at least 8192
 ERGO = BedrockModel(model_id="global.amazon.ergo-1.0", region_name="us-east-1", max_tokens=8192)
 CANDIDATES = [
